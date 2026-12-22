@@ -38,8 +38,8 @@ function CampaignInterlude({ onOpenConsultation }) {
     <section ref={bannerRef} className="campaign-interlude" aria-label="Visión Estratégica">
       <div className="campaign-interlude-media">
         <motion.img
-          src="/images/courthouse-dusk.jpg"
-          alt="Arquitectura judicial al anochecer"
+          src="/images/tribunales-rio-cuarto.jpg"
+          alt="Tribunales de Río Cuarto, Provincia de Córdoba"
           className="campaign-interlude-img"
           style={{ y: yMove, scale: scaleMove }}
           loading="lazy"
@@ -48,7 +48,7 @@ function CampaignInterlude({ onOpenConsultation }) {
       </div>
 
       <div className="container campaign-interlude-body">
-        <span className="eyebrow-gold">CELLUCCI Y ASOCIADOS • VISIÓN ESTRATÉGICA</span>
+        <span className="eyebrow-gold">TRIBUNALES DE RÍO CUARTO • LITIGACIÓN & ESTRATEGIA</span>
         <h2 className="campaign-quote font-serif-editorial">
           “En cada causa, el rigor técnico marca la diferencia entre{' '}
           <em className="gold-shimmer-text">reaccionar y prevalecer.</em>”

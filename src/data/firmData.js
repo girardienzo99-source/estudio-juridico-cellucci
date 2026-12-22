@@ -14,7 +14,7 @@ export const FIRM_INFO = {
     'https://wa.me/5493585623377?text=Hola%20Dra.%20Elsa%20Cellucci%2C%20me%20comunico%20desde%20el%20sitio%20web%20para%20solicitar%20asesoramiento%20jur%C3%ADdico.',
   instagramHandle: '@abogonline',
   instagramUrl: 'https://www.instagram.com/abogonline/',
-  jurisdiction: 'Argentina • Atención Online y Presencial'
+  jurisdiction: 'Río Cuarto, Córdoba • Atención Online y Presencial'
 };
 
 export const HERO_SCENES = [
@@ -45,9 +45,9 @@ export const HERO_SCENES = [
   {
     id: 'riesgo',
     index: '03',
-    tag: 'CIVIL, VALUACIÓN DEL RIESGO & SEGURIDAD',
+    tag: 'LITIGACIÓN EN RÍO CUARTO, CIVIL & RIESGO',
     label: 'Civil & Riesgo',
-    image: '/images/courthouse-dusk.jpg',
+    image: '/images/tribunales-rio-cuarto.jpg',
     motionVariant: 'pan-up-zoom',
     headlineTop: 'Patrimonio blindado.',
     headlineAccent: 'Decisiones firmes.',
@@ -67,10 +67,10 @@ export const PRACTICE_AREAS = [
   {
     id: 'derecho-penal',
     number: '01',
-    category: 'LITIGACIÓN & GARANTÍAS',
+    category: 'TRIBUNALES DE RÍO CUARTO & FUERO FEDERAL',
     title: 'Derecho Penal',
     tagline: 'Asistencia urgente, libertad ambulatoria y defensa técnica rigurosa.',
-    image: '/images/courthouse-dusk.jpg',
+    image: '/images/tribunales-rio-cuarto.jpg',
     legalRefs: ['Código Penal', 'Ley 23.737', 'Art. 210 C.P.'],
     description:
       'Actuación inmediata en causas provinciales y federales, resguardando la presunción de inocencia y el debido proceso desde el primer acto.',
@@ -103,10 +103,10 @@ export const PRACTICE_AREAS = [
   {
     id: 'derecho-civil',
     number: '03',
-    category: 'PATRIMONIO & CONTRATOS',
+    category: 'FUERO CIVIL & PATRIMONIAL • CÓRDOBA',
     title: 'Derecho Civil',
     tagline: 'Protección de activos, contratos, daños y gestión efectiva de cobros.',
-    image: '/images/consultation-salon.jpg',
+    image: '/images/palacio-justicia-cordoba.jpg',
     legalRefs: ['Contratos', 'Responsabilidad Civil', 'Cobranzas'],
     description:
       'Soluciones jurídicas claras para resguardar el patrimonio personal y comercial, prevenir litigios y ejecutar créditos con eficacia.',
@@ -121,10 +121,10 @@ export const PRACTICE_AREAS = [
   {
     id: 'valuacion-riesgo',
     number: '04',
-    category: 'DIAGNÓSTICO PREVENTIVO',
+    category: 'DIAGNÓSTICO PREVENTIVO • RÍO CUARTO & REGIÓN',
     title: 'Valuación del Riesgo',
     tagline: 'Detección temprana de vulnerabilidades legales y operativas.',
-    image: '/images/corporate-security.jpg',
+    image: '/images/rio-cuarto-puente.jpg',
     legalRefs: ['Mapa de Riesgo', 'Prevención Situacional', 'Empresas'],
     description:
       'Medimos la exposición jurídica y delictiva de empresas, comercios y patrimonios para desactivar contingencias antes de que ocurran.',
@@ -139,10 +139,10 @@ export const PRACTICE_AREAS = [
   {
     id: 'asesoria-seguridad',
     number: '05',
-    category: 'BLINDAJE COMERCIAL',
+    category: 'BLINDAJE COMERCIAL EN RÍO CUARTO',
     title: 'Asesoría de Seguridad',
     tagline: 'Protocolos legales frente a falsos inspectores, fraudes y extorsiones.',
-    image: '/images/hero-office.jpg',
+    image: '/images/rio-cuarto-nocturna.jpg',
     legalRefs: ['Alerta Comercios', 'Protocolos', 'Denuncia Penal'],
     description:
       'Respaldo jurídico-operativo para titulares de comercios y equipos de trabajo ante maniobras engañosas o presiones ilegales.',
