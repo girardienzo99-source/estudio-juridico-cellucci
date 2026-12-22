@@ -150,10 +150,23 @@ export function ContactSection({ onOpenConsultation, onOpenInstagram }) {
           <h2 className="section-title-light font-serif-editorial">
             Hablemos con <em className="gold-shimmer-text">absoluta reserva.</em>
           </h2>
-          <p className="contact-lead">
-            Atención personalizada online y presencial a cargo de la{' '}
-            <strong>{FIRM_INFO.principal}</strong> ({FIRM_INFO.registration}).
-          </p>
+
+          <div className="contact-lawyer-presence">
+            <img
+              src={FIRM_INFO.portraitImage}
+              alt={FIRM_INFO.principal}
+              className="contact-lawyer-avatar"
+              loading="lazy"
+            />
+            <div>
+              <strong className="contact-lawyer-title font-serif-editorial">
+                {FIRM_INFO.principal}
+              </strong>
+              <span className="contact-lawyer-sub">
+                Trato directo sin intermediarios • {FIRM_INFO.registration}
+              </span>
+            </div>
+          </div>
 
           <div className="contact-direct-list">
             <div className="contact-direct-row">

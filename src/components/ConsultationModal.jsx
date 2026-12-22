@@ -166,9 +166,19 @@ export function ConsultationModal({ modalState, onClose }) {
               <X size={19} />
             </button>
 
-            <span className="eyebrow-gold">
-              ATENCIÓN DIRECTA • {FIRM_INFO.principal} ({FIRM_INFO.registration})
-            </span>
+            <div className="modal-lawyer-header">
+              <img
+                src={FIRM_INFO.portraitImage}
+                alt={FIRM_INFO.principal}
+                className="modal-lawyer-avatar"
+              />
+              <div>
+                <span className="eyebrow-gold modal-eyebrow-tight">
+                  ATENCIÓN DIRECTA • {FIRM_INFO.registration}
+                </span>
+                <p className="modal-lawyer-name font-serif-editorial">{FIRM_INFO.principal}</p>
+              </div>
+            </div>
 
             {!preparedBrief ? (
               <>
@@ -437,7 +447,19 @@ export function InstagramChannelModal({ open, onClose }) {
               <X size={19} />
             </button>
 
-            <span className="eyebrow-gold">CANAL OFICIAL DE DIVULGACIÓN</span>
+            <div className="modal-lawyer-header">
+              <img
+                src={FIRM_INFO.portraitImage}
+                alt={FIRM_INFO.principal}
+                className="modal-lawyer-avatar"
+              />
+              <div>
+                <span className="eyebrow-gold modal-eyebrow-tight">
+                  CANAL OFICIAL DE DIVULGACIÓN
+                </span>
+                <p className="modal-lawyer-name font-serif-editorial">{FIRM_INFO.principal}</p>
+              </div>
+            </div>
             <h3 id="ig-modal-title" className="editorial-modal-title font-serif-editorial">
               {FIRM_INFO.instagramHandle}
             </h3>
