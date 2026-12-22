@@ -326,9 +326,10 @@ textarea {
 
 .site-header--scrolled {
   padding: 13px 0;
-  background: rgba(20, 4, 8, 0.92);
+  background: rgba(18, 4, 8, 0.97);
   backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--gold-line);
+  border-bottom: 1px solid var(--gold-line-strong);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 .header-inner {
@@ -606,8 +607,9 @@ textarea {
 .nameplate-role {
   font-size: 0.63rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   color: var(--gold-light);
+  white-space: nowrap;
 }
 
 .nameplate-name {
@@ -1737,6 +1739,11 @@ textarea {
 
   .hero-portrait-gold-offset {
     inset: -7px -7px 7px 7px;
+  }
+
+  .nameplate-role {
+    font-size: 0.56rem;
+    letter-spacing: 0.15em;
   }
 
   .about-floating-seal {
