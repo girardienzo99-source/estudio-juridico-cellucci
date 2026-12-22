@@ -10,7 +10,8 @@ const CONTROL_AND_BIDI_REGEX =
 const HTML_TAG_REGEX = /<\/?[a-z][^>]*>/gi;
 const DANGEROUS_TOKENS_REGEX = /[<>`]/g;
 
-const DANGEROUS_PROTOCOLS_REGEX = /(?:javascript|vbscript|data)\s*:/gi;
+const DANGEROUS_PROTOCOLS_REGEX =
+  /(?:j\s*a\s*v\s*a\s*s\s*c\s*r\s*i\s*p\s*t|v\s*b\s*s\s*c\s*r\s*i\s*p\s*t|d\s*a\s*t\s*a)\s*:/gi;
 
 const ALLOWED_EXTERNAL_HOSTS = new Set(['wa.me', 'www.instagram.com', 'instagram.com']);
 
