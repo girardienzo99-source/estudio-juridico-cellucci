@@ -1435,10 +1435,52 @@ textarea {
 }
 
 .form-clean-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   text-align: center;
   font-size: 0.75rem;
   color: var(--text-muted);
   margin-top: 16px;
+}
+
+.inline-shield-icon {
+  color: var(--gold-primary);
+  flex-shrink: 0;
+}
+
+.hp-trap-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.char-counter {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.form-security-alert {
+  font-size: 0.8rem;
+  color: var(--gold-light);
+  background: rgba(91, 46, 66, 0.45);
+  border: 1px solid var(--gold-line-strong);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
 }
 
 .floating-wa-button {

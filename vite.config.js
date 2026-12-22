@@ -5,6 +5,21 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
-    host: true
+    host: true,
+    headers: {
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'
+    }
+  },
+  esbuild: {
+    drop: ['debugger'],
+    legalComments: 'none'
+  },
+  build: {
+    sourcemap: false,
+    minify: 'esbuild',
+    target: 'es2020'
   }
 });

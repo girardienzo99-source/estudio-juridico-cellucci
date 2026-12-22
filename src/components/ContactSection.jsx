@@ -1,14 +1,31 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check, Copy, Instagram, MessageSquare, Phone } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Instagram, MessageSquare, Phone, ShieldCheck } from 'lucide-react';
 import { FIRM_INFO, PRACTICE_AREAS } from '../data/firmData';
+import {
+  buildSecureWhatsAppUrl,
+  openSafeExternalUrl,
+  sanitizeUserText,
+  validateAllowedOption
+} from '../utils/security';
+
+const ALLOWED_AREAS = PRACTICE_AREAS.map((a) => a.title);
+const MAX_NAME_LEN = 80;
+const MAX_DETAIL_LEN = 500;
+const SUBMIT_COOLDOWN_MS = 4000;
+const MIN_HUMAN_DWELL_MS = 1200;
 
 export function ContactSection() {
+  const mountTimeRef = useRef(Date.now());
+  const lastSubmitRef = useRef(0);
+
   const [formData, setFormData] = useState({
     nombre: '',
-    area: PRACTICE_AREAS[0].title,
-    detalle: ''
+    area: ALLOWED_AREAS[0],
+    detalle: '',
+    companyFaxTrap: '' // Honeypot trap for automated spam bots
   });
+  const [formError, setFormError] = useState('');
   const [copied, setCopied] = useState(false);
   const [showFloatingWa, setShowFloatingWa] = useState(false);
 
@@ -23,20 +40,61 @@ export function ContactSection() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormError('');
+
+    if (name === 'nombre') {
+      setFormData((prev) => ({ ...prev, nombre: sanitizeUserText(value, MAX_NAME_LEN) }));
+      return;
+    }
+    if (name === 'area') {
+      setFormData((prev) => ({ ...prev, area: validateAllowedOption(value, ALLOWED_AREAS) }));
+      return;
+    }
+    if (name === 'detalle') {
+      setFormData((prev) => ({ ...prev, detalle: sanitizeUserText(value, MAX_DETAIL_LEN) }));
+      return;
+    }
+    if (name === 'companyFaxTrap') {
+      setFormData((prev) => ({ ...prev, companyFaxTrap: value }));
+    }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const lines = [
-      `Hola Dra. Elsa G. Cellucci, me comunico desde el sitio web de Cellucci y Asociados.`,
-      `• Nombre: ${formData.nombre.trim() || 'Consulta Web'}`,
-      `• Especialidad: ${formData.area}`,
-      formData.detalle.trim() ? `• Motivo: ${formData.detalle.trim()}` : ''
-    ].filter(Boolean);
+    const now = Date.now();
 
-    const url = `https://wa.me/${FIRM_INFO.phoneRaw}?text=${encodeURIComponent(lines.join('\n'))}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+    // 1. Silent anti-bot honeypot & instant-script dwell check
+    if (formData.companyFaxTrap || now - mountTimeRef.current < MIN_HUMAN_DWELL_MS) {
+      return;
+    }
+
+    // 2. Client-side anti-flood rate throttle
+    if (now - lastSubmitRef.current < SUBMIT_COOLDOWN_MS) {
+      setFormError('Por favor aguarde unos segundos antes de enviar otra solicitud.');
+      return;
+    }
+
+    const cleanName = sanitizeUserText(formData.nombre, MAX_NAME_LEN).trim();
+    const cleanArea = validateAllowedOption(formData.area, ALLOWED_AREAS);
+    const cleanDetail = sanitizeUserText(formData.detalle, MAX_DETAIL_LEN).trim();
+
+    if (cleanName.length < 2) {
+      setFormError('Por favor ingrese un nombre válido (mínimo 2 caracteres).');
+      return;
+    }
+
+    lastSubmitRef.current = now;
+    setFormError('');
+
+    const lines = [
+      'Hola Dra. Elsa G. Cellucci, me comunico desde el sitio web oficial de Cellucci y Asociados.',
+      `• Nombre: ${cleanName}`,
+      `• Especialidad: ${cleanArea}`,
+      cleanDetail ? `• Motivo: ${cleanDetail}` : ''
+    ];
+
+    const safeUrl = buildSecureWhatsAppUrl(FIRM_INFO.phoneRaw, lines);
+    openSafeExternalUrl(safeUrl);
   };
 
   const handleCopyPhone = async () => {
@@ -106,7 +164,7 @@ export function ContactSection() {
           </div>
         </motion.div>
 
-        {/* Right: Sleek Minimalist Form */}
+        {/* Right: Sleek Minimalist & Hardened Form */}
         <motion.div
           className="contact-form-col"
           initial={{ opacity: 0, y: 20 }}
@@ -114,8 +172,22 @@ export function ContactSection() {
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7, delay: 0.1 }}
         >
-          <form onSubmit={handleSubmit} className="consultation-form-clean">
+          <form onSubmit={handleSubmit} className="consultation-form-clean" noValidate>
             <h3 className="form-clean-heading font-serif-editorial">Solicitar entrevista</h3>
+
+            {/* Offscreen Honeypot Field — Traps automated form spam bots */}
+            <div className="hp-trap-field" aria-hidden="true">
+              <label htmlFor="companyFaxTrap">No completar este campo</label>
+              <input
+                id="companyFaxTrap"
+                name="companyFaxTrap"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={formData.companyFaxTrap}
+                onChange={handleChange}
+              />
+            </div>
 
             <div className="form-field">
               <label htmlFor="nombre">Nombre o empresa</label>
@@ -124,6 +196,9 @@ export function ContactSection() {
                 name="nombre"
                 type="text"
                 required
+                minLength={2}
+                maxLength={MAX_NAME_LEN}
+                autoComplete="name"
                 placeholder="Su nombre completo"
                 value={formData.nombre}
                 onChange={handleChange}
@@ -142,16 +217,28 @@ export function ContactSection() {
             </div>
 
             <div className="form-field">
-              <label htmlFor="detalle">Breve motivo (opcional)</label>
+              <div className="form-label-row">
+                <label htmlFor="detalle">Breve motivo (opcional)</label>
+                <span className="char-counter">
+                  {formData.detalle.length}/{MAX_DETAIL_LEN}
+                </span>
+              </div>
               <textarea
                 id="detalle"
                 name="detalle"
                 rows={3}
+                maxLength={MAX_DETAIL_LEN}
                 placeholder="Describa brevemente su inquietud..."
                 value={formData.detalle}
                 onChange={handleChange}
               />
             </div>
+
+            {formError && (
+              <p className="form-security-alert" role="alert">
+                {formError}
+              </p>
+            )}
 
             <button type="submit" className="btn-gold-primary btn-full">
               <Phone size={15} />
@@ -159,7 +246,10 @@ export function ContactSection() {
               <ArrowUpRight size={16} />
             </button>
 
-            <p className="form-clean-note">Comunicación protegida bajo secreto profesional.</p>
+            <p className="form-clean-note">
+              <ShieldCheck size={14} className="inline-shield-icon" />
+              <span>Comunicación cifrada y protegida bajo secreto profesional.</span>
+            </p>
           </form>
         </motion.div>
       </div>
