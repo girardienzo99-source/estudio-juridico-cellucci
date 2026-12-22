@@ -1,7 +1,7 @@
 import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
-import { PRACTICE_AREAS } from '../data/firmData';
+import { ArrowUpRight, ClipboardCheck, FileCheck } from 'lucide-react';
+import { FEATURED_COMPACT_SERVICE, PRACTICE_AREAS } from '../data/firmData';
 
 export function SpecialtiesShowcase({ selectedId, onSelectId, onOpenConsultation }) {
   const activeArea = PRACTICE_AREAS.find((a) => a.id === selectedId) || PRACTICE_AREAS[0];
@@ -104,13 +104,63 @@ export function SpecialtiesShowcase({ selectedId, onSelectId, onOpenConsultation
                   }
                   className="btn-gold-primary"
                 >
-                  <span>Consultar sobre {activeArea.title}</span>
+                  <span>{activeArea.ctaLabel || `Consultar sobre ${activeArea.title}`}</span>
                   <ArrowUpRight size={16} />
                 </button>
               </div>
             </motion.div>
           </AnimatePresence>
         </div>
+
+        {/* Featured Compact Card: Asesoría y Gestión Administrativa (FileCheck + 3-4 lines + Consultar ahora) */}
+        <motion.div
+          className="compact-admin-card"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="compact-admin-icon-box" aria-hidden="true">
+            <FileCheck size={24} />
+          </div>
+
+          <div className="compact-admin-body">
+            <div className="compact-admin-top-meta">
+              <span className="compact-admin-eyebrow">{FEATURED_COMPACT_SERVICE.eyebrow}</span>
+              <div className="compact-admin-chips">
+                {FEATURED_COMPACT_SERVICE.pills.map((pill) => (
+                  <span key={pill} className="compact-chip">
+                    <ClipboardCheck size={12} />
+                    <span>{pill}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <h3 className="compact-admin-title font-serif-editorial">
+              {FEATURED_COMPACT_SERVICE.title}
+            </h3>
+
+            <p className="compact-admin-text">{FEATURED_COMPACT_SERVICE.text}</p>
+          </div>
+
+          <div className="compact-admin-cta-col">
+            <button
+              type="button"
+              onClick={() =>
+                onOpenConsultation({
+                  area: FEATURED_COMPACT_SERVICE.areaTitle,
+                  mode: 'Consulta Online',
+                  presetTopic: 'Trámites públicos, privados o presentaciones online'
+                })
+              }
+              className="btn-gold-primary compact-admin-btn"
+            >
+              <span>{FEATURED_COMPACT_SERVICE.cta}</span>
+              <ArrowUpRight size={16} />
+            </button>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1151,6 +1151,107 @@ textarea {
   color: var(--gold-primary);
 }
 
+/* Compact Featured Service Card: Asesoría y Gestión Administrativa */
+.compact-admin-card {
+  margin-top: 52px;
+  padding: 28px 32px;
+  background: linear-gradient(145deg, rgba(71, 17, 29, 0.76) 0%, rgba(30, 6, 12, 0.94) 100%);
+  border: 1px solid var(--gold-line-strong);
+  border-radius: var(--radius-sm);
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.34);
+  transition: border-color 0.28s ease, transform 0.28s ease;
+}
+
+.compact-admin-card:hover {
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.compact-admin-icon-box {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-sm);
+  background: rgba(203, 160, 89, 0.14);
+  border: 1px solid var(--gold-line-strong);
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.compact-admin-top-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-bottom: 6px;
+}
+
+.compact-admin-eyebrow {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--gold-primary);
+}
+
+.compact-admin-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.compact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  font-size: 0.68rem;
+  color: var(--text-soft);
+  background: rgba(18, 4, 8, 0.52);
+  border: 1px solid rgba(203, 160, 89, 0.2);
+  border-radius: 999px;
+}
+
+.compact-chip svg {
+  color: var(--gold-light);
+}
+
+.compact-admin-title {
+  font-size: 1.72rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text-ivory);
+  margin-bottom: 6px;
+}
+
+.compact-admin-text {
+  font-size: 0.93rem;
+  color: var(--text-soft);
+  line-height: 1.62;
+  max-width: 720px;
+}
+
+.compact-admin-btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .compact-admin-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 24px 22px;
+  }
+
+  .compact-admin-btn {
+    width: 100%;
+  }
+}
+
 /* ==========================================================================
    BILLBOARD CAMPAIGN INTERLUDE
    ========================================================================== */

@@ -171,8 +171,36 @@ export const PRACTICE_AREAS = [
     ],
     whatsappPrompt:
       'Hola Dra. Elsa Cellucci, necesito asesoramiento por Ciberdelitos / Estafa Digital.'
+  },
+  {
+    id: 'gestion-administrativa',
+    number: '07',
+    category: 'TRÁMITES PÚBLICOS, PRIVADOS & DIGITALES',
+    title: 'Asesoría y Gestión Administrativa',
+    tagline: 'Todo tipo de trámites públicos, privados y digitales sin vueltas. ¡Lo hacemos por vos!',
+    image: '/images/hero-office.jpg',
+    legalRefs: ['Trámites Públicos', 'Gestiones Privadas', 'Presentaciones Online'],
+    description:
+      'Todo tipo de trámites públicos, privados y digitales sin vueltas. ¡Lo hacemos por vos! Gestionamos formularios, reclamos, turnos y presentaciones online con respaldo legal.',
+    highlights: [
+      'Formularios, turnos y presentaciones digitales ante organismos',
+      'Reclamos administrativos públicos y privados con respaldo legal',
+      'Gestión integral sin vueltas para ahorrarte tiempo y traslados'
+    ],
+    ctaLabel: 'Consultar ahora',
+    whatsappPrompt:
+      'Hola Dra. Elsa Cellucci, quiero consultar ahora por Asesoría y Gestión Administrativa (trámites).'
   }
 ];
+
+export const FEATURED_COMPACT_SERVICE = {
+  areaTitle: 'Asesoría y Gestión Administrativa',
+  eyebrow: 'GESTIÓN ÁGIL CON RESPALDO LEGAL',
+  title: 'Asesoría y Gestión Administrativa',
+  text: 'Todo tipo de trámites públicos, privados y digitales sin vueltas. ¡Lo hacemos por vos! Gestionamos formularios, reclamos, turnos y presentaciones online con respaldo legal.',
+  pills: ['Formularios & Turnos', 'Reclamos Públicos y Privados', 'Presentaciones Online'],
+  cta: 'Consultar ahora'
+};
 
 export const EDITORIAL_POSTS = [
   {

@@ -161,7 +161,7 @@ console.log('=== SECURITY & FULL PROGRAM INTEGRITY TEST SUITE ===');
 // 9. Program Data & Physical Image Asset Integrity
 {
   assert.equal(HERO_SCENES.length, 3, 'Must have 3 Hero scenes');
-  assert.equal(PRACTICE_AREAS.length, 6, 'Must have 6 Practice areas');
+  assert.equal(PRACTICE_AREAS.length, 7, 'Must have 7 Practice areas');
   assert.equal(EDITORIAL_POSTS.length, 4, 'Must have 4 Editorial analyses');
   assert.equal(TRUST_STRIP.length, 4, 'Must have 4 Trust strip credentials');
 
