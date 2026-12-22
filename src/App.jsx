@@ -1,22 +1,30 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, Instagram, Menu, X } from 'lucide-react';
-import { FIRM_INFO, TRUST_STRIP } from './data/firmData';
+import { ArrowUpRight, Instagram, Menu, Phone, X } from 'lucide-react';
+import { FIRM_INFO, PRACTICE_AREAS, TRUST_STRIP } from './data/firmData';
 import { CellucciMonogramLogo } from './components/BrandMarks';
 import { HeroReel } from './components/HeroReel';
 import { AboutPrincipal } from './components/AboutPrincipal';
 import { SpecialtiesShowcase } from './components/SpecialtiesShowcase';
 import { EditorialInsights } from './components/EditorialInsights';
 import { ContactSection } from './components/ContactSection';
+import { ConsultationModal, InstagramChannelModal } from './components/ConsultationModal';
 
 const NAV_LINKS = [
-  { href: '#estudio', label: 'El Estudio' },
-  { href: '#especialidades', label: 'Especialidades' },
-  { href: '#analisis', label: 'Análisis' },
-  { href: '#contacto', label: 'Contacto' }
+  { id: 'estudio', label: 'El Estudio' },
+  { id: 'especialidades', label: 'Especialidades' },
+  { id: 'analisis', label: 'Análisis' },
+  { id: 'contacto', label: 'Contacto' }
 ];
 
-function CampaignInterlude() {
+const TRUST_TARGET_MAP = {
+  'M.P. 2-2279': { section: 'estudio', areaId: null },
+  'Penal & Civil': { section: 'especialidades', areaId: 'derecho-penal' },
+  'Investigación Criminal': { section: 'especialidades', areaId: 'investigacion-criminal' },
+  'Riesgo & Seguridad': { section: 'especialidades', areaId: 'valuacion-riesgo' }
+};
+
+function CampaignInterlude({ onOpenConsultation }) {
   const bannerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: bannerRef,
@@ -45,15 +53,19 @@ function CampaignInterlude() {
           “En cada causa, el rigor técnico marca la diferencia entre{' '}
           <em className="gold-shimmer-text">reaccionar y prevalecer.</em>”
         </h2>
-        <a
-          href={FIRM_INFO.whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
+          onClick={() =>
+            onOpenConsultation({
+              area: PRACTICE_AREAS[0].title,
+              mode: 'Consulta Online'
+            })
+          }
           className="btn-outline-clean"
         >
           <span>Coordinar consulta confidencial</span>
           <ArrowUpRight size={15} />
-        </a>
+        </button>
       </div>
     </section>
   );
@@ -62,16 +74,91 @@ function CampaignInterlude() {
 export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('inicio');
+  const [selectedSpecialtyId, setSelectedSpecialtyId] = useState(PRACTICE_AREAS[0].id);
+  const [consultationModal, setConsultationModal] = useState({
+    open: false,
+    area: PRACTICE_AREAS[0].title,
+    mode: 'Consulta Online',
+    presetTopic: ''
+  });
+  const [igModalOpen, setIgModalOpen] = useState(false);
+
+  const openConsultation = useCallback(({ area, mode, presetTopic } = {}) => {
+    setMobileMenuOpen(false);
+    setConsultationModal({
+      open: true,
+      area: area || PRACTICE_AREAS[0].title,
+      mode: mode || 'Consulta Online',
+      presetTopic: presetTopic || ''
+    });
+  }, []);
+
+  const closeConsultation = useCallback(() => {
+    setConsultationModal((prev) => ({ ...prev, open: false }));
+  }, []);
+
+  const scrollToSection = useCallback(
+    (sectionId) => {
+      const wasDrawerOpen = mobileMenuOpen;
+      if (wasDrawerOpen) {
+        setMobileMenuOpen(false);
+      }
+      setActiveSection(sectionId);
+
+      const performScroll = () => {
+        if (sectionId === 'inicio') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const el = document.getElementById(sectionId);
+        if (!el) return;
+        const headerOffset = 80;
+        const targetY = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+      };
+
+      if (wasDrawerOpen) {
+        window.setTimeout(performScroll, 95);
+      } else {
+        performScroll();
+      }
+    },
+    [mobileMenuOpen]
+  );
+
+  const jumpToSpecialty = useCallback(
+    (areaId) => {
+      if (areaId) {
+        setSelectedSpecialtyId(areaId);
+      }
+      scrollToSection('especialidades');
+    },
+    [scrollToSection]
+  );
 
   useEffect(() => {
+    const sectionIds = ['inicio', 'estudio', 'especialidades', 'analisis', 'contacto'];
     const onScroll = () => {
       setScrolled(window.scrollY > 32);
+
+      const probeY = window.scrollY + 180;
+      let current = 'inicio';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= probeY) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
     };
+
     const onResize = () => {
       if (window.innerWidth > 1024) {
         setMobileMenuOpen(false);
       }
     };
+
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
     return () => {
@@ -85,39 +172,49 @@ export default function App() {
       {/* Sleek Minimal Sticky Header */}
       <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
         <div className="container header-inner">
-          <a href="#inicio" className="header-brand-link">
+          <button
+            type="button"
+            onClick={() => scrollToSection('inicio')}
+            className="header-brand-link header-brand-btn"
+            aria-label="Ir al inicio"
+          >
             <CellucciMonogramLogo variant="horizontal" />
-          </a>
+          </button>
 
           <nav className="header-nav" aria-label="Navegación principal">
             {NAV_LINKS.map((link) => (
-              <a key={link.href} href={link.href} className="header-nav-link">
+              <button
+                key={link.id}
+                type="button"
+                onClick={() => scrollToSection(link.id)}
+                className={`header-nav-link header-nav-btn ${
+                  activeSection === link.id ? 'is-active' : ''
+                }`}
+              >
                 {link.label}
-              </a>
+              </button>
             ))}
           </nav>
 
           <div className="header-actions">
-            <a
-              href={FIRM_INFO.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="header-ig-link"
+            <button
+              type="button"
+              onClick={() => setIgModalOpen(true)}
+              className="header-ig-link header-ig-btn"
               aria-label="Instagram @abogonline"
             >
               <Instagram size={16} />
               <span>{FIRM_INFO.instagramHandle}</span>
-            </a>
+            </button>
 
-            <a
-              href={FIRM_INFO.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-gold-sm"
+            <button
+              type="button"
+              onClick={() => openConsultation({ mode: 'Consulta Online' })}
+              className="btn-gold-sm btn-gold-sm-action"
             >
               <span>Consultar</span>
               <ArrowUpRight size={14} />
-            </a>
+            </button>
 
             <button
               type="button"
@@ -141,25 +238,28 @@ export default function App() {
             >
               <div className="container mobile-nav-inner">
                 {NAV_LINKS.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className="mobile-nav-link font-serif-editorial"
-                    onClick={() => setMobileMenuOpen(false)}
+                  <button
+                    key={link.id}
+                    type="button"
+                    className={`mobile-nav-link mobile-nav-btn font-serif-editorial ${
+                      activeSection === link.id ? 'is-active' : ''
+                    }`}
+                    onClick={() => scrollToSection(link.id)}
                   >
-                    {link.label}
-                  </a>
+                    <span>{link.label}</span>
+                    <ArrowUpRight size={16} className="mobile-nav-chevron" />
+                  </button>
                 ))}
-                <a
-                  href={FIRM_INFO.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+
+                <button
+                  type="button"
                   className="btn-gold-primary btn-full"
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => openConsultation({ mode: 'Consulta Online' })}
                 >
+                  <Phone size={15} />
                   <span>WhatsApp • {FIRM_INFO.phoneDisplay}</span>
                   <ArrowUpRight size={16} />
-                </a>
+                </button>
               </div>
             </motion.div>
           )}
@@ -168,40 +268,71 @@ export default function App() {
 
       <main>
         {/* 1. Advertising Hero with Moving Realistic Photography */}
-        <HeroReel />
+        <HeroReel onOpenConsultation={openConsultation} onNavigate={scrollToSection} />
 
-        {/* 2. Serene Institutional Trust Strip (Replaces noisy scrolling ticker) */}
+        {/* 2. Interactive Institutional Trust Strip */}
         <section className="trust-strip" aria-label="Credenciales institucionales">
           <div className="container trust-strip-grid">
-            {TRUST_STRIP.map((item) => (
-              <div key={item.value} className="trust-item">
-                <span className="trust-value font-serif-editorial">{item.value}</span>
-                <span className="trust-label">{item.label}</span>
-              </div>
-            ))}
+            {TRUST_STRIP.map((item) => {
+              const target = TRUST_TARGET_MAP[item.value] || { section: 'estudio', areaId: null };
+              return (
+                <button
+                  key={item.value}
+                  type="button"
+                  onClick={() =>
+                    target.areaId
+                      ? jumpToSpecialty(target.areaId)
+                      : scrollToSection(target.section)
+                  }
+                  className="trust-item trust-item-btn"
+                >
+                  <span className="trust-value font-serif-editorial">{item.value}</span>
+                  <span className="trust-label">{item.label}</span>
+                </button>
+              );
+            })}
           </div>
         </section>
 
         {/* 3. Warm Alabaster Parchment Profile — Dra. Elsa G. Cellucci */}
-        <AboutPrincipal />
+        <AboutPrincipal
+          onOpenConsultation={openConsultation}
+          onJumpToSpecialty={jumpToSpecialty}
+        />
 
         {/* 4. Visual Specialties Split Stage with Pure Moving Photography */}
-        <SpecialtiesShowcase />
+        <SpecialtiesShowcase
+          selectedId={selectedSpecialtyId}
+          onSelectId={setSelectedSpecialtyId}
+          onOpenConsultation={openConsultation}
+        />
 
         {/* 5. Billboard Architectural Moving Interlude */}
-        <CampaignInterlude />
+        <CampaignInterlude onOpenConsultation={openConsultation} />
 
         {/* 6. Clean Editorial Magazine Highlights (@abogonline) */}
-        <EditorialInsights />
+        <EditorialInsights
+          onOpenConsultation={openConsultation}
+          onOpenInstagram={() => setIgModalOpen(true)}
+        />
 
         {/* 7. Minimalist Direct Contact & Consultation */}
-        <ContactSection />
+        <ContactSection
+          onOpenConsultation={openConsultation}
+          onOpenInstagram={() => setIgModalOpen(true)}
+        />
       </main>
 
       <footer className="site-footer">
         <div className="container footer-minimal-row">
           <div className="footer-brand-group">
-            <CellucciMonogramLogo variant="horizontal" />
+            <button
+              type="button"
+              onClick={() => scrollToSection('inicio')}
+              className="header-brand-btn"
+            >
+              <CellucciMonogramLogo variant="horizontal" />
+            </button>
             <p className="footer-tagline">
               {FIRM_INFO.principal} • {FIRM_INFO.registration} • {FIRM_INFO.jurisdiction}
             </p>
@@ -209,13 +340,22 @@ export default function App() {
 
           <div className="footer-nav-inline">
             {NAV_LINKS.map((link) => (
-              <a key={link.href} href={link.href}>
+              <button
+                key={link.id}
+                type="button"
+                onClick={() => scrollToSection(link.id)}
+                className="footer-nav-btn"
+              >
                 {link.label}
-              </a>
+              </button>
             ))}
-            <a href={FIRM_INFO.instagramUrl} target="_blank" rel="noopener noreferrer">
+            <button
+              type="button"
+              onClick={() => setIgModalOpen(true)}
+              className="footer-nav-btn"
+            >
               {FIRM_INFO.instagramHandle}
-            </a>
+            </button>
           </div>
         </div>
 
@@ -223,9 +363,19 @@ export default function App() {
           <span>
             © {new Date().getFullYear()} {FIRM_INFO.name} — {FIRM_INFO.legalSubtitle}
           </span>
-          <span>Tel / WhatsApp: +54 9 {FIRM_INFO.phoneDisplay}</span>
+          <button
+            type="button"
+            onClick={() => openConsultation({ mode: 'Consulta Online' })}
+            className="footer-phone-btn"
+          >
+            Tel / WhatsApp: +54 9 {FIRM_INFO.phoneDisplay}
+          </button>
         </div>
       </footer>
+
+      {/* Global Interactive Consultation Concierge & Official @abogonline Channel Modals */}
+      <ConsultationModal modalState={consultationModal} onClose={closeConsultation} />
+      <InstagramChannelModal open={igModalOpen} onClose={() => setIgModalOpen(false)} />
     </div>
   );
 }

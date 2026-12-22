@@ -1,19 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { FIRM_INFO, PRACTICE_AREAS } from '../data/firmData';
+import { PRACTICE_AREAS } from '../data/firmData';
 
-export function SpecialtiesShowcase() {
-  const [selectedId, setSelectedId] = useState(PRACTICE_AREAS[0].id);
+export function SpecialtiesShowcase({ selectedId, onSelectId, onOpenConsultation }) {
   const activeArea = PRACTICE_AREAS.find((a) => a.id === selectedId) || PRACTICE_AREAS[0];
-
-  const buildWhatsappLink = (promptText) =>
-    `https://wa.me/${FIRM_INFO.phoneRaw}?text=${encodeURIComponent(promptText)}`;
 
   return (
     <section id="especialidades" className="specialties-section">
       <div className="container">
-        {/* Clean Minimalist Header + Horizontal Pill Filter */}
         <div className="specialties-header-row">
           <div>
             <span className="eyebrow-gold">ÁREAS DE PRÁCTICA</span>
@@ -22,7 +17,7 @@ export function SpecialtiesShowcase() {
             </h2>
           </div>
           <p className="specialties-intro-note">
-            Asesoramiento técnico personalizado con alcance presencial y online.
+            Seleccione un área para ver su alcance técnico e iniciar una consulta específica.
           </p>
         </div>
 
@@ -36,7 +31,7 @@ export function SpecialtiesShowcase() {
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
-                onClick={() => setSelectedId(area.id)}
+                onClick={() => onSelectId(area.id)}
                 className={`specialty-pill-btn ${isSelected ? 'is-selected' : ''}`}
               >
                 <span className="pill-num">{area.number}</span>
@@ -46,7 +41,7 @@ export function SpecialtiesShowcase() {
           })}
         </div>
 
-        {/* Advertising Split Stage: Pure Unobstructed Moving Image Left + Crisp Airy Copy Right */}
+        {/* Advertising Split Stage */}
         <div className="specialty-campaign-showcase">
           <div className="specialty-visual-window">
             <AnimatePresence mode="sync">
@@ -96,15 +91,22 @@ export function SpecialtiesShowcase() {
               </ul>
 
               <div className="specialty-pane-actions">
-                <a
-                  href={buildWhatsappLink(activeArea.whatsappPrompt)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenConsultation({
+                      area: activeArea.title,
+                      mode:
+                        activeArea.id === 'derecho-penal'
+                          ? 'Urgencia Penal 24h'
+                          : 'Consulta Online'
+                    })
+                  }
                   className="btn-gold-primary"
                 >
-                  <span>Consultar esta área</span>
+                  <span>Consultar sobre {activeArea.title}</span>
                   <ArrowUpRight size={16} />
-                </a>
+                </button>
               </div>
             </motion.div>
           </AnimatePresence>

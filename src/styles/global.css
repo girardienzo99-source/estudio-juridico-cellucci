@@ -252,6 +252,7 @@ textarea {
   text-transform: uppercase;
   border: 1px solid var(--gold-line-strong);
   border-radius: var(--radius-sm);
+  cursor: pointer;
   transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
@@ -266,11 +267,14 @@ textarea {
   align-items: center;
   gap: 9px;
   padding: 12px 6px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(230, 198, 138, 0.4);
   font-size: 0.84rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   color: var(--text-ivory);
-  border-bottom: 1px solid rgba(230, 198, 138, 0.4);
+  cursor: pointer;
   transition: color 0.25s ease, border-color 0.25s ease, gap 0.25s ease;
 }
 
@@ -291,7 +295,9 @@ textarea {
   font-weight: 700;
   letter-spacing: 0.11em;
   text-transform: uppercase;
+  border: none;
   border-radius: var(--radius-sm);
+  cursor: pointer;
   transition: transform 0.22s ease, filter 0.22s ease;
 }
 
@@ -1616,7 +1622,9 @@ textarea {
   }
 
   .btn-gold-sm {
-    display: none;
+    display: inline-flex;
+    padding: 8px 13px;
+    font-size: 0.7rem;
   }
 
   .parchment-section,
@@ -1664,4 +1672,292 @@ textarea {
   .floating-wa-button {
     padding: 13px;
   }
+
+  .concierge-grid-2,
+  .concierge-actions-row,
+  .ticket-secondary-row {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+}
+
+/* ==========================================================================
+   INTERACTIVE BUTTON RESETS, ACTIVE NAV & CONSULTATION CONCIERGE
+   ========================================================================== */
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+.header-brand-btn,
+.header-ig-btn,
+.hero-signature-btn,
+.direct-phone-btn,
+.direct-ig-btn,
+.footer-nav-btn,
+.footer-phone-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+
+.footer-nav-btn,
+.footer-phone-btn {
+  font-size: inherit;
+  transition: color 0.2s ease;
+}
+
+.footer-nav-btn:hover,
+.footer-phone-btn:hover,
+.hero-signature-btn:hover .sig-name {
+  color: var(--gold-light);
+}
+
+.header-nav-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.header-nav-btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--gold-light);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.header-nav-btn:hover::after,
+.header-nav-btn.is-active::after {
+  transform: scaleX(1);
+}
+
+.header-nav-btn.is-active {
+  color: var(--gold-light);
+}
+
+.mobile-nav-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(203, 160, 89, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  padding: 10px 0;
+  cursor: pointer;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.mobile-nav-btn:hover,
+.mobile-nav-btn.is-active {
+  color: var(--gold-light);
+  padding-left: 6px;
+}
+
+.mobile-nav-chevron {
+  color: var(--gold-primary);
+  opacity: 0.72;
+}
+
+.trust-item-btn {
+  background: transparent;
+  border: none;
+  border-left: 1px solid var(--gold-line);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.trust-item-btn:hover {
+  border-left-color: var(--gold-light);
+  transform: translateX(4px);
+}
+
+.trust-item-btn:hover .trust-value {
+  color: var(--gold-light);
+}
+
+.clean-pillar-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--parchment-line);
+  grid-template-columns: 44px 1fr 22px;
+  align-items: center;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.22s ease, padding-left 0.22s ease;
+}
+
+.clean-pillar-btn:hover {
+  background: rgba(91, 46, 66, 0.055);
+  padding-left: 8px;
+}
+
+.clean-pillar-arrow {
+  color: var(--burgundy-royal);
+  opacity: 0.5;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.clean-pillar-btn:hover .clean-pillar-arrow {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+.btn-oxblood-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 22px;
+  background: var(--burgundy-royal);
+  color: var(--text-ivory);
+  border: 1px solid rgba(203, 160, 89, 0.42);
+  border-radius: var(--radius-sm);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.btn-oxblood-solid:hover {
+  background: var(--plum-logo);
+  transform: translateY(-2px);
+}
+
+.about-signature-clean .signature-script,
+.about-signature-clean .signature-caption {
+  display: block;
+}
+
+.floating-wa-button {
+  cursor: pointer;
+}
+
+/* Concierge Modal & Ticket UI */
+.concierge-modal-dialog {
+  max-width: 620px;
+}
+
+.ig-channel-dialog {
+  max-width: 520px;
+}
+
+.concierge-lead {
+  font-size: 0.94rem;
+  color: var(--text-soft);
+  margin-top: 8px;
+  margin-bottom: 22px;
+}
+
+.concierge-mode-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.concierge-mode-pill {
+  flex: 1;
+  min-width: 145px;
+  padding: 10px 14px;
+  background: rgba(16, 3, 7, 0.55);
+  border: 1px solid rgba(203, 160, 89, 0.24);
+  border-radius: var(--radius-sm);
+  color: var(--text-soft);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.concierge-mode-pill:hover {
+  border-color: var(--gold-line-strong);
+  color: var(--text-ivory);
+}
+
+.concierge-mode-pill.is-active {
+  background: var(--plum-logo);
+  border-color: var(--gold-light);
+  color: var(--text-ivory);
+}
+
+.concierge-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.concierge-actions-row,
+.ticket-secondary-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.btn-flex-1 {
+  flex: 1;
+}
+
+.ticket-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  background: rgba(203, 160, 89, 0.16);
+  border: 1px solid var(--gold-line-strong);
+  border-radius: 999px;
+  color: var(--gold-light);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+
+.ticket-summary-box {
+  background: rgba(15, 3, 7, 0.55);
+  border: 1px solid var(--gold-line);
+  border-left: 3px solid var(--gold-primary);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  margin-top: 14px;
+  margin-bottom: 22px;
+  display: grid;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.ticket-summary-box strong {
+  color: var(--text-ivory);
+}
+
+.ticket-buttons-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.concierge-footer-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(203, 160, 89, 0.14);
 }

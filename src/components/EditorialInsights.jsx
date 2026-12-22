@@ -1,9 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Instagram, X } from 'lucide-react';
-import { EDITORIAL_POSTS, FIRM_INFO } from '../data/firmData';
+import { EDITORIAL_POSTS, FIRM_INFO, PRACTICE_AREAS } from '../data/firmData';
 
-export function EditorialInsights() {
+const POST_TO_AREA = {
+  'narcotrafico-ley-23737': PRACTICE_AREAS[0].title,
+  'alerta-comercios-inspectores': PRACTICE_AREAS[4].title,
+  'dolo-eventual-vs-culpa': PRACTICE_AREAS[0].title,
+  'asociacion-ilicita-lavado': PRACTICE_AREAS[1].title
+};
+
+export function EditorialInsights({ onOpenConsultation, onOpenInstagram }) {
   const [activePost, setActivePost] = useState(null);
 
   useEffect(() => {
@@ -25,6 +32,18 @@ export function EditorialInsights() {
     };
   }, [activePost]);
 
+  const handleConsultFromPost = (post) => {
+    const targetArea = POST_TO_AREA[post.id] || PRACTICE_AREAS[0].title;
+    setActivePost(null);
+    window.setTimeout(() => {
+      onOpenConsultation({
+        area: targetArea,
+        mode: 'Consulta Online',
+        presetTopic: post.title
+      });
+    }, 80);
+  };
+
   return (
     <section id="analisis" className="insights-section">
       <div className="container">
@@ -36,19 +55,14 @@ export function EditorialInsights() {
             </h2>
           </div>
 
-          <a
-            href={FIRM_INFO.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-outline-clean"
-          >
+          <button type="button" onClick={onOpenInstagram} className="btn-outline-clean">
             <Instagram size={16} />
             <span>Ver perfil {FIRM_INFO.instagramHandle}</span>
             <ArrowUpRight size={15} />
-          </a>
+          </button>
         </div>
 
-        {/* Clean 2x2 Editorial Magazine Grid — Low visual load, high impact */}
+        {/* Clean 2x2 Editorial Magazine Grid */}
         <div className="editorial-magazine-grid">
           {EDITORIAL_POSTS.map((post, index) => (
             <motion.article
@@ -92,7 +106,7 @@ export function EditorialInsights() {
         </div>
       </div>
 
-      {/* Clean Editorial Reader Modal for Deep Dive */}
+      {/* Clean Editorial Reader Modal */}
       <AnimatePresence>
         {activePost && (
           <motion.div
@@ -156,27 +170,26 @@ export function EditorialInsights() {
               )}
 
               <div className="editorial-modal-actions">
-                <a
-                  href={`https://wa.me/${FIRM_INFO.phoneRaw}?text=${encodeURIComponent(
-                    `Hola Dra. Elsa Cellucci, leí su síntesis sobre "${activePost.title}" y deseo realizar una consulta.`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => handleConsultFromPost(activePost)}
                   className="btn-gold-primary"
                 >
-                  <span>Consultar con la Dra. Cellucci</span>
+                  <span>Consultar este tema con la Dra. Cellucci</span>
                   <ArrowUpRight size={16} />
-                </a>
+                </button>
 
-                <a
-                  href={FIRM_INFO.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActivePost(null);
+                    window.setTimeout(() => onOpenInstagram(), 80);
+                  }}
                   className="btn-outline-clean"
                 >
                   <Instagram size={16} />
                   <span>{FIRM_INFO.instagramHandle}</span>
-                </a>
+                </button>
               </div>
             </motion.div>
           </motion.div>

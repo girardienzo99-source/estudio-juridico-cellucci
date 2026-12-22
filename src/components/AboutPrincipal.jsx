@@ -1,32 +1,36 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FIRM_INFO } from '../data/firmData';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { FIRM_INFO, PRACTICE_AREAS } from '../data/firmData';
 import { CellucciMonogramLogo } from './BrandMarks';
 import { MovingPhotoFrame } from './MovingPhotoFrame';
 
 const PILLARS = [
   {
     num: '01',
+    areaId: 'derecho-penal',
     title: 'Defensa Penal & Civil',
     text: 'Patrocinio estratégico enfocado en garantías, patrimonio y resultados concretos.'
   },
   {
     num: '02',
+    areaId: 'investigacion-criminal',
     title: 'Investigación Criminal',
     text: 'Lectura técnica de pericias, evidencia y trazabilidad en causas complejas.'
   },
   {
     num: '03',
+    areaId: 'valuacion-riesgo',
     title: 'Riesgo & Seguridad',
     text: 'Prevención situacional y protocolos legales para personas, comercios y empresas.'
   }
 ];
 
-export function AboutPrincipal() {
+export function AboutPrincipal({ onOpenConsultation, onJumpToSpecialty }) {
   return (
     <section id="estudio" className="parchment-section">
       <div className="container about-grid">
-        {/* Clean Gallery Moving Portrait — Zero visual clutter */}
+        {/* Clean Gallery Moving Portrait */}
         <motion.div
           className="about-photo-col"
           initial={{ opacity: 0, y: 24 }}
@@ -67,24 +71,46 @@ export function AboutPrincipal() {
             clásica, análisis criminológico y valuación preventiva del riesgo.
           </p>
 
-          {/* Clean Hairline List instead of heavy stacked boxes */}
+          {/* Interactive Clickable Pillars — Clicking each jumps directly to that specialty */}
           <div className="about-clean-pillars">
             {PILLARS.map((item) => (
-              <div key={item.num} className="clean-pillar-row">
+              <button
+                key={item.num}
+                type="button"
+                onClick={() => onJumpToSpecialty(item.areaId)}
+                className="clean-pillar-row clean-pillar-btn"
+              >
                 <span className="clean-pillar-num font-serif-monument">{item.num}</span>
-                <div>
+                <div className="clean-pillar-main">
                   <h3 className="clean-pillar-title font-serif-editorial">{item.title}</h3>
                   <p className="clean-pillar-desc">{item.text}</p>
                 </div>
-              </div>
+                <ArrowRight size={16} className="clean-pillar-arrow" />
+              </button>
             ))}
           </div>
 
           <div className="about-signature-clean">
-            <span className="signature-script font-serif-editorial">Elsa G. Cellucci</span>
-            <span className="signature-caption">
-              TITULAR • {FIRM_INFO.registration} • {FIRM_INFO.instagramHandle}
-            </span>
+            <div>
+              <span className="signature-script font-serif-editorial">Elsa G. Cellucci</span>
+              <span className="signature-caption">
+                TITULAR • {FIRM_INFO.registration} • {FIRM_INFO.instagramHandle}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                onOpenConsultation({
+                  area: PRACTICE_AREAS[0].title,
+                  mode: 'Entrevista Presencial'
+                })
+              }
+              className="btn-oxblood-solid"
+            >
+              <span>Solicitar entrevista con la Dra.</span>
+              <ArrowUpRight size={15} />
+            </button>
           </div>
         </motion.div>
       </div>

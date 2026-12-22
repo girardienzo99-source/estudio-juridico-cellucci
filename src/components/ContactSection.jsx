@@ -1,6 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check, Copy, Instagram, MessageSquare, Phone, ShieldCheck } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  Instagram,
+  MessageSquare,
+  Phone,
+  RotateCcw,
+  ShieldCheck,
+  Sparkles
+} from 'lucide-react';
 import { FIRM_INFO, PRACTICE_AREAS } from '../data/firmData';
 import {
   buildSecureWhatsAppUrl,
@@ -12,20 +22,20 @@ import {
 const ALLOWED_AREAS = PRACTICE_AREAS.map((a) => a.title);
 const MAX_NAME_LEN = 80;
 const MAX_DETAIL_LEN = 500;
-const SUBMIT_COOLDOWN_MS = 4000;
-const MIN_HUMAN_DWELL_MS = 1200;
+const SUBMIT_COOLDOWN_MS = 3000;
 
-export function ContactSection() {
-  const mountTimeRef = useRef(Date.now());
+export function ContactSection({ onOpenConsultation, onOpenInstagram }) {
   const lastSubmitRef = useRef(0);
 
   const [formData, setFormData] = useState({
     nombre: '',
     area: ALLOWED_AREAS[0],
     detalle: '',
-    companyFaxTrap: '' // Honeypot trap for automated spam bots
+    companyFaxTrap: ''
   });
   const [formError, setFormError] = useState('');
+  const [submittedTicket, setSubmittedTicket] = useState(null);
+  const [copiedTicket, setCopiedTicket] = useState(false);
   const [copied, setCopied] = useState(false);
   const [showFloatingWa, setShowFloatingWa] = useState(false);
 
@@ -63,12 +73,10 @@ export function ContactSection() {
     e.preventDefault();
     const now = Date.now();
 
-    // 1. Silent anti-bot honeypot & instant-script dwell check
-    if (formData.companyFaxTrap || now - mountTimeRef.current < MIN_HUMAN_DWELL_MS) {
+    if (formData.companyFaxTrap) {
       return;
     }
 
-    // 2. Client-side anti-flood rate throttle
     if (now - lastSubmitRef.current < SUBMIT_COOLDOWN_MS) {
       setFormError('Por favor aguarde unos segundos antes de enviar otra solicitud.');
       return;
@@ -79,7 +87,7 @@ export function ContactSection() {
     const cleanDetail = sanitizeUserText(formData.detalle, MAX_DETAIL_LEN).trim();
 
     if (cleanName.length < 2) {
-      setFormError('Por favor ingrese un nombre válido (mínimo 2 caracteres).');
+      setFormError('Por favor ingrese su nombre completo (mínimo 2 caracteres).');
       return;
     }
 
@@ -91,9 +99,18 @@ export function ContactSection() {
       `• Nombre: ${cleanName}`,
       `• Especialidad: ${cleanArea}`,
       cleanDetail ? `• Motivo: ${cleanDetail}` : ''
-    ];
+    ].filter(Boolean);
 
     const safeUrl = buildSecureWhatsAppUrl(FIRM_INFO.phoneRaw, lines);
+
+    setSubmittedTicket({
+      cleanName,
+      cleanArea,
+      cleanDetail,
+      plainText: lines.join('\n'),
+      safeUrl
+    });
+
     openSafeExternalUrl(safeUrl);
   };
 
@@ -104,6 +121,17 @@ export function ContactSection() {
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
       setCopied(false);
+    }
+  };
+
+  const handleCopyTicket = async () => {
+    if (!submittedTicket) return;
+    try {
+      await navigator.clipboard.writeText(submittedTicket.plainText);
+      setCopiedTicket(true);
+      window.setTimeout(() => setCopiedTicket(false), 2400);
+    } catch {
+      setCopiedTicket(false);
     }
   };
 
@@ -131,9 +159,13 @@ export function ContactSection() {
             <div className="contact-direct-row">
               <div>
                 <span className="direct-label">LÍNEA DIRECTA & WHATSAPP</span>
-                <a href="tel:+543585623377" className="direct-phone font-serif-editorial">
+                <button
+                  type="button"
+                  onClick={() => onOpenConsultation({ mode: 'Consulta Online' })}
+                  className="direct-phone direct-phone-btn font-serif-editorial"
+                >
                   +54 9 {FIRM_INFO.phoneDisplay}
-                </a>
+                </button>
               </div>
               <button
                 type="button"
@@ -149,22 +181,17 @@ export function ContactSection() {
             <div className="contact-direct-row">
               <div>
                 <span className="direct-label">INSTAGRAM OFICIAL</span>
-                <a
-                  href={FIRM_INFO.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="direct-ig-link"
-                >
+                <button type="button" onClick={onOpenInstagram} className="direct-ig-link direct-ig-btn">
                   <Instagram size={17} />
                   <span>{FIRM_INFO.instagramHandle}</span>
                   <ArrowUpRight size={15} />
-                </a>
+                </button>
               </div>
             </div>
           </div>
         </motion.div>
 
-        {/* Right: Sleek Minimalist & Hardened Form */}
+        {/* Right: Sleek Minimalist & Hardened Form with On-Screen Confirmation State */}
         <motion.div
           className="contact-form-col"
           initial={{ opacity: 0, y: 20 }}
@@ -172,99 +199,155 @@ export function ContactSection() {
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7, delay: 0.1 }}
         >
-          <form onSubmit={handleSubmit} className="consultation-form-clean" noValidate>
-            <h3 className="form-clean-heading font-serif-editorial">Solicitar entrevista</h3>
+          {!submittedTicket ? (
+            <form onSubmit={handleSubmit} className="consultation-form-clean" noValidate>
+              <h3 className="form-clean-heading font-serif-editorial">Solicitar entrevista</h3>
 
-            {/* Offscreen Honeypot Field — Traps automated form spam bots */}
-            <div className="hp-trap-field" aria-hidden="true">
-              <label htmlFor="companyFaxTrap">No completar este campo</label>
-              <input
-                id="companyFaxTrap"
-                name="companyFaxTrap"
-                type="text"
-                tabIndex={-1}
-                autoComplete="off"
-                value={formData.companyFaxTrap}
-                onChange={handleChange}
-              />
-            </div>
-
-            <div className="form-field">
-              <label htmlFor="nombre">Nombre o empresa</label>
-              <input
-                id="nombre"
-                name="nombre"
-                type="text"
-                required
-                minLength={2}
-                maxLength={MAX_NAME_LEN}
-                autoComplete="name"
-                placeholder="Su nombre completo"
-                value={formData.nombre}
-                onChange={handleChange}
-              />
-            </div>
-
-            <div className="form-field">
-              <label htmlFor="area">Área de consulta</label>
-              <select id="area" name="area" value={formData.area} onChange={handleChange}>
-                {PRACTICE_AREAS.map((area) => (
-                  <option key={area.id} value={area.title}>
-                    {area.title}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="form-field">
-              <div className="form-label-row">
-                <label htmlFor="detalle">Breve motivo (opcional)</label>
-                <span className="char-counter">
-                  {formData.detalle.length}/{MAX_DETAIL_LEN}
-                </span>
+              <div className="hp-trap-field" aria-hidden="true">
+                <label htmlFor="companyFaxTrap">No completar este campo</label>
+                <input
+                  id="companyFaxTrap"
+                  name="companyFaxTrap"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.companyFaxTrap}
+                  onChange={handleChange}
+                />
               </div>
-              <textarea
-                id="detalle"
-                name="detalle"
-                rows={3}
-                maxLength={MAX_DETAIL_LEN}
-                placeholder="Describa brevemente su inquietud..."
-                value={formData.detalle}
-                onChange={handleChange}
-              />
-            </div>
 
-            {formError && (
-              <p className="form-security-alert" role="alert">
-                {formError}
+              <div className="form-field">
+                <label htmlFor="nombre">Nombre o empresa</label>
+                <input
+                  id="nombre"
+                  name="nombre"
+                  type="text"
+                  required
+                  minLength={2}
+                  maxLength={MAX_NAME_LEN}
+                  autoComplete="name"
+                  placeholder="Su nombre completo"
+                  value={formData.nombre}
+                  onChange={handleChange}
+                />
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="area">Área de consulta</label>
+                <select id="area" name="area" value={formData.area} onChange={handleChange}>
+                  {PRACTICE_AREAS.map((area) => (
+                    <option key={area.id} value={area.title}>
+                      {area.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="form-field">
+                <div className="form-label-row">
+                  <label htmlFor="detalle">Breve motivo (opcional)</label>
+                  <span className="char-counter">
+                    {formData.detalle.length}/{MAX_DETAIL_LEN}
+                  </span>
+                </div>
+                <textarea
+                  id="detalle"
+                  name="detalle"
+                  rows={3}
+                  maxLength={MAX_DETAIL_LEN}
+                  placeholder="Describa brevemente su inquietud..."
+                  value={formData.detalle}
+                  onChange={handleChange}
+                />
+              </div>
+
+              {formError && (
+                <p className="form-security-alert" role="alert">
+                  {formError}
+                </p>
+              )}
+
+              <button type="submit" className="btn-gold-primary btn-full">
+                <Phone size={15} />
+                <span>Enviar consulta por WhatsApp</span>
+                <ArrowUpRight size={16} />
+              </button>
+
+              <p className="form-clean-note">
+                <ShieldCheck size={14} className="inline-shield-icon" />
+                <span>Comunicación cifrada y protegida bajo secreto profesional.</span>
               </p>
-            )}
+            </form>
+          ) : (
+            <div className="consultation-form-clean submitted-confirmation-box">
+              <div className="ticket-status-badge">
+                <Sparkles size={15} />
+                <span>Solicitud generada correctamente</span>
+              </div>
 
-            <button type="submit" className="btn-gold-primary btn-full">
-              <Phone size={15} />
-              <span>Enviar consulta por WhatsApp</span>
-              <ArrowUpRight size={16} />
-            </button>
+              <h3 className="form-clean-heading font-serif-editorial">Consulta lista para envío</h3>
 
-            <p className="form-clean-note">
-              <ShieldCheck size={14} className="inline-shield-icon" />
-              <span>Comunicación cifrada y protegida bajo secreto profesional.</span>
-            </p>
-          </form>
+              <div className="ticket-summary-box">
+                <p>
+                  <strong>Nombre:</strong> {submittedTicket.cleanName}
+                </p>
+                <p>
+                  <strong>Especialidad:</strong> {submittedTicket.cleanArea}
+                </p>
+                {submittedTicket.cleanDetail && (
+                  <p>
+                    <strong>Motivo:</strong> {submittedTicket.cleanDetail}
+                  </p>
+                )}
+              </div>
+
+              <div className="ticket-buttons-stack">
+                <a
+                  href={submittedTicket.safeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-gold-primary btn-full"
+                >
+                  <Phone size={15} />
+                  <span>Abrir WhatsApp (+54 9 {FIRM_INFO.phoneDisplay})</span>
+                  <ArrowUpRight size={16} />
+                </a>
+
+                <div className="ticket-secondary-row">
+                  <button
+                    type="button"
+                    onClick={handleCopyTicket}
+                    className="btn-outline-clean btn-flex-1"
+                  >
+                    {copiedTicket ? <Check size={15} /> : <Copy size={15} />}
+                    <span>{copiedTicket ? 'Mensaje copiado' : 'Copiar consulta'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setSubmittedTicket(null)}
+                    className="btn-outline-clean"
+                  >
+                    <RotateCcw size={15} />
+                    <span>Nueva consulta</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
         </motion.div>
       </div>
 
-      {/* Discreet Floating WhatsApp Pill (appears smoothly after scrolling past Hero) */}
-      <a
-        href={FIRM_INFO.whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
+      {/* Floating Interactive WhatsApp Button */}
+      <button
+        type="button"
+        onClick={() => onOpenConsultation({ mode: 'Consulta Online' })}
         className={`floating-wa-button ${showFloatingWa ? 'is-visible' : ''}`}
-        aria-label="Contactar por WhatsApp"
+        aria-label="Abrir asistente de consulta por WhatsApp"
       >
         <MessageSquare size={18} />
         <span>WhatsApp</span>
-      </a>
+      </button>
     </section>
   );
 }

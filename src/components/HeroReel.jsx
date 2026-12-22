@@ -1,11 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { FIRM_INFO, HERO_SCENES } from '../data/firmData';
+import { FIRM_INFO, HERO_SCENES, PRACTICE_AREAS } from '../data/firmData';
 
 const SCENE_DURATION_MS = 7000;
 
-export function HeroReel() {
+const SCENE_TO_AREA = {
+  penal: PRACTICE_AREAS[0].title,
+  investigacion: PRACTICE_AREAS[1].title,
+  riesgo: PRACTICE_AREAS[3].title
+};
+
+export function HeroReel({ onOpenConsultation, onNavigate }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const { scrollY } = useScroll();
 
@@ -20,6 +26,7 @@ export function HeroReel() {
   }, [activeIndex]);
 
   const activeScene = HERO_SCENES[activeIndex];
+  const mappedArea = SCENE_TO_AREA[activeScene.id] || PRACTICE_AREAS[0].title;
 
   return (
     <section
@@ -46,7 +53,6 @@ export function HeroReel() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Clean, luminous chiaroscuro gradient that lets the real photography shine */}
         <div className="hero-gradient-overlay" />
       </motion.div>
 
@@ -77,32 +83,39 @@ export function HeroReel() {
           </AnimatePresence>
 
           <div className="hero-cta-row">
-            <a
-              href={FIRM_INFO.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => onOpenConsultation({ area: mappedArea, mode: 'Consulta Online' })}
               className="btn-gold-primary"
             >
               <span>Agendar Consulta</span>
               <ArrowUpRight size={16} />
-            </a>
+            </button>
 
-            <a href="#especialidades" className="btn-text-editorial">
+            <button
+              type="button"
+              onClick={() => onNavigate('especialidades')}
+              className="btn-text-editorial"
+            >
               <span>Explorar áreas de práctica</span>
               <ArrowRight size={16} />
-            </a>
+            </button>
           </div>
         </div>
       </motion.div>
 
-      {/* Minimalist Advertising Bottom Bar: Signature left + Sleek scene pills right */}
+      {/* Minimalist Advertising Bottom Bar */}
       <div className="hero-bottom-bar">
         <div className="container hero-bottom-inner">
-          <div className="hero-signature-minimal">
+          <button
+            type="button"
+            onClick={() => onNavigate('estudio')}
+            className="hero-signature-minimal hero-signature-btn"
+          >
             <span className="sig-name font-serif-editorial">{FIRM_INFO.principal}</span>
             <span className="sig-divider">|</span>
             <span className="sig-role">{FIRM_INFO.shortCredentials}</span>
-          </div>
+          </button>
 
           <div className="hero-scene-switcher" role="tablist" aria-label="Escenas principales">
             {HERO_SCENES.map((scene, idx) => {
