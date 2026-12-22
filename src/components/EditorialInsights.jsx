@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Instagram, X } from 'lucide-react';
 import { EDITORIAL_POSTS, FIRM_INFO, PRACTICE_AREAS } from '../data/firmData';
@@ -12,6 +12,8 @@ const POST_TO_AREA = {
 
 export function EditorialInsights({ onOpenConsultation, onOpenInstagram }) {
   const [activePost, setActivePost] = useState(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const carouselRef = useRef(null);
 
   useEffect(() => {
     if (!activePost) return undefined;
@@ -31,6 +33,24 @@ export function EditorialInsights({ onOpenConsultation, onOpenInstagram }) {
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [activePost]);
+
+  const handleCarouselScroll = () => {
+    const el = carouselRef.current;
+    if (!el || el.scrollWidth <= el.clientWidth) return;
+    const cardWidth = el.firstElementChild ? el.firstElementChild.offsetWidth + 16 : el.clientWidth;
+    const idx = Math.round(el.scrollLeft / cardWidth);
+    setActiveSlide(Math.min(EDITORIAL_POSTS.length - 1, Math.max(0, idx)));
+  };
+
+  const scrollToSlide = (index) => {
+    const el = carouselRef.current;
+    if (!el || !el.children[index]) return;
+    el.scrollTo({
+      left: el.children[index].offsetLeft - el.offsetLeft,
+      behavior: 'smooth'
+    });
+    setActiveSlide(index);
+  };
 
   const handleConsultFromPost = (post) => {
     const targetArea = POST_TO_AREA[post.id] || PRACTICE_AREAS[0].title;
@@ -62,8 +82,12 @@ export function EditorialInsights({ onOpenConsultation, onOpenInstagram }) {
           </button>
         </div>
 
-        {/* Clean 2x2 Editorial Magazine Grid */}
-        <div className="editorial-magazine-grid">
+        {/* 2x2 Magazine Grid on Desktop; Horizontal Swipe Carousel on Mobile */}
+        <div
+          ref={carouselRef}
+          onScroll={handleCarouselScroll}
+          className="editorial-magazine-grid"
+        >
           {EDITORIAL_POSTS.map((post, index) => (
             <motion.article
               key={post.id}
@@ -102,6 +126,21 @@ export function EditorialInsights({ onOpenConsultation, onOpenInstagram }) {
                 </span>
               </div>
             </motion.article>
+          ))}
+        </div>
+
+        {/* Mobile Carousel Indicators */}
+        <div className="mobile-carousel-dots" role="tablist" aria-label="Publicaciones">
+          {EDITORIAL_POSTS.map((post, idx) => (
+            <button
+              key={post.id}
+              type="button"
+              role="tab"
+              aria-selected={idx === activeSlide}
+              aria-label={`Publicación ${idx + 1}: ${post.title}`}
+              onClick={() => scrollToSlide(idx)}
+              className={`carousel-dot ${idx === activeSlide ? 'is-active' : ''}`}
+            />
           ))}
         </div>
       </div>

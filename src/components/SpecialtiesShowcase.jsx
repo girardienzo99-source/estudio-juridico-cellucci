@@ -1,10 +1,21 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, ClipboardCheck, FileCheck } from 'lucide-react';
 import { FEATURED_COMPACT_SERVICE, PRACTICE_AREAS } from '../data/firmData';
 
 export function SpecialtiesShowcase({ selectedId, onSelectId, onOpenConsultation }) {
   const activeArea = PRACTICE_AREAS.find((a) => a.id === selectedId) || PRACTICE_AREAS[0];
+  const pillNavRef = useRef(null);
+
+  const handlePillSelect = (areaId, event) => {
+    onSelectId(areaId);
+    const btn = event.currentTarget;
+    const container = pillNavRef.current;
+    if (btn && container && container.scrollWidth > container.clientWidth) {
+      const targetLeft = btn.offsetLeft - container.clientWidth / 2 + btn.offsetWidth / 2;
+      container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    }
+  };
 
   return (
     <section id="especialidades" className="specialties-section">
@@ -17,12 +28,17 @@ export function SpecialtiesShowcase({ selectedId, onSelectId, onOpenConsultation
             </h2>
           </div>
           <p className="specialties-intro-note">
-            Seleccione un área para ver su alcance técnico e iniciar una consulta específica.
+            Deslice y seleccione un área para ver su alcance e iniciar una consulta específica.
           </p>
         </div>
 
-        {/* Clean Horizontal Selector Pills */}
-        <div className="specialties-pill-nav" role="tablist" aria-label="Áreas de práctica">
+        {/* Single-row horizontal swipeable selector on mobile; clean wrapped pills on desktop */}
+        <div
+          ref={pillNavRef}
+          className="specialties-pill-nav"
+          role="tablist"
+          aria-label="Áreas de práctica"
+        >
           {PRACTICE_AREAS.map((area) => {
             const isSelected = area.id === activeArea.id;
             return (
@@ -31,7 +47,7 @@ export function SpecialtiesShowcase({ selectedId, onSelectId, onOpenConsultation
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
-                onClick={() => onSelectId(area.id)}
+                onClick={(e) => handlePillSelect(area.id, e)}
                 className={`specialty-pill-btn ${isSelected ? 'is-selected' : ''}`}
               >
                 <span className="pill-num">{area.number}</span>
@@ -112,7 +128,7 @@ export function SpecialtiesShowcase({ selectedId, onSelectId, onOpenConsultation
           </AnimatePresence>
         </div>
 
-        {/* Featured Compact Card: Asesoría y Gestión Administrativa (FileCheck + 3-4 lines + Consultar ahora) */}
+        {/* Featured Compact Card: Asesoría y Gestión Administrativa */}
         <motion.div
           className="compact-admin-card"
           initial={{ opacity: 0, y: 18 }}
@@ -121,7 +137,7 @@ export function SpecialtiesShowcase({ selectedId, onSelectId, onOpenConsultation
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="compact-admin-icon-box" aria-hidden="true">
-            <FileCheck size={24} />
+            <FileCheck size={22} />
           </div>
 
           <div className="compact-admin-body">

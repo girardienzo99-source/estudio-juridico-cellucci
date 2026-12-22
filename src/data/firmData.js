@@ -177,7 +177,7 @@ export const PRACTICE_AREAS = [
     number: '07',
     category: 'TRÁMITES PÚBLICOS, PRIVADOS & DIGITALES',
     title: 'Asesoría y Gestión Administrativa',
-    tagline: 'Todo tipo de trámites públicos, privados y digitales sin vueltas. ¡Lo hacemos por vos!',
+    tagline: 'Gestiones públicas, privadas y presentaciones digitales con respaldo legal.',
     image: '/images/hero-office.jpg',
     legalRefs: ['Trámites Públicos', 'Gestiones Privadas', 'Presentaciones Online'],
     description:

@@ -1800,6 +1800,12 @@ textarea {
   }
 }
 
+/* Mobile Carousel Dots & Collapsible Contact Helpers (hidden on desktop) */
+.mobile-carousel-dots,
+.mobile-quick-contact-bar {
+  display: none;
+}
+
 /* ==========================================================================
    RESPONSIVE DESIGN
    ========================================================================== */
@@ -1815,20 +1821,19 @@ textarea {
 
   .trust-strip-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 28px;
+    gap: 24px;
   }
 
   .about-grid,
   .specialty-campaign-showcase,
-  .editorial-magazine-grid,
   .contact-grid {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 36px;
   }
 
   .hero-frontpage-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 28px;
   }
 
   .hero-portrait-col {
@@ -1855,9 +1860,109 @@ textarea {
   }
 }
 
+/* Tablet & Mobile Horizontal Touch Navigation + Editorial Swipe Carousel */
+@media (max-width: 768px) {
+  .specialties-intro-note {
+    display: none;
+  }
+
+  .specialties-header-row {
+    margin-bottom: 18px;
+  }
+
+  .specialties-pill-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    gap: 8px;
+    margin: 0 -20px 22px;
+    padding: 2px 20px 14px;
+  }
+
+  .specialties-pill-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .specialty-pill-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 9px 16px;
+    font-size: 0.78rem;
+    scroll-snap-align: center;
+  }
+
+  .insights-header-row {
+    margin-bottom: 24px;
+    gap: 14px;
+  }
+
+  .editorial-magazine-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    gap: 14px;
+    margin: 0 -20px;
+    padding: 4px 20px 8px;
+  }
+
+  .editorial-magazine-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .magazine-card {
+    flex: 0 0 86%;
+    max-width: 326px;
+    scroll-snap-align: center;
+    padding: 24px 22px 20px;
+  }
+
+  .magazine-title {
+    font-size: 1.62rem;
+  }
+
+  .magazine-accent {
+    font-size: 1.04rem;
+    margin-bottom: 10px;
+  }
+
+  .magazine-hook {
+    font-size: 0.88rem;
+    margin-bottom: 20px;
+  }
+
+  .mobile-carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 16px;
+  }
+
+  .carousel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: rgba(203, 160, 89, 0.28);
+    cursor: pointer;
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+
+  .carousel-dot.is-active {
+    width: 24px;
+    background: var(--gold-light);
+  }
+}
+
 @media (max-width: 680px) {
   .container {
-    padding: 0 20px;
+    padding: 0 18px;
   }
 
   .btn-gold-sm {
@@ -1866,59 +1971,85 @@ textarea {
     font-size: 0.7rem;
   }
 
+  /* Compact, app-like vertical section rhythm on smartphones */
   .parchment-section,
   .specialties-section,
   .insights-section,
-  .contact-section,
+  .contact-section {
+    padding: 50px 0;
+  }
+
   .campaign-interlude {
-    padding: 88px 0;
+    padding: 46px 0;
+  }
+
+  .campaign-quote {
+    font-size: 1.56rem;
+    margin-bottom: 20px;
   }
 
   .hero-section {
-    padding-top: 90px;
+    min-height: auto;
+    padding-top: 84px;
   }
 
   .hero-campaign-body {
-    padding-top: 14px;
-    padding-bottom: 24px;
+    padding-top: 10px;
+    padding-bottom: 20px;
   }
 
   .hero-frontpage-grid {
-    gap: 20px;
+    gap: 16px;
   }
 
   .hero-eyebrow {
-    margin-bottom: 12px;
+    margin-bottom: 8px;
+    font-size: 0.64rem;
   }
 
   .hero-headline {
-    margin-bottom: 14px;
+    font-size: 2.45rem;
+    margin-bottom: 10px;
   }
 
   .hero-lead {
-    margin-bottom: 22px;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    margin-bottom: 18px;
+  }
+
+  .hero-cta-row {
+    gap: 14px;
+  }
+
+  .hero-bottom-bar {
+    padding: 13px 0;
+  }
+
+  .hero-signature-minimal {
+    display: none;
   }
 
   .hero-portrait-card {
-    max-width: 196px;
+    max-width: 178px;
   }
 
   .hero-portrait-frame {
-    aspect-ratio: 3 / 3.45;
+    aspect-ratio: 3 / 3.35;
   }
 
   .hero-portrait-nameplate {
-    padding: 12px 13px 11px;
+    padding: 10px 12px 10px;
   }
 
   .nameplate-role {
-    font-size: 0.52rem;
-    letter-spacing: 0.12em;
+    font-size: 0.5rem;
+    letter-spacing: 0.11em;
     white-space: nowrap;
   }
 
   .nameplate-name {
-    font-size: 1.18rem;
+    font-size: 1.12rem;
   }
 
   .nameplate-cred {
@@ -1940,15 +2071,239 @@ textarea {
     display: none;
   }
 
-  .trust-strip-grid,
+  /* 2x2 Compact Trust Grid instead of 4 tall stacked rows */
+  .trust-strip {
+    padding: 20px 0;
+  }
+
+  .trust-strip-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 12px;
+  }
+
+  .trust-item {
+    padding-left: 11px;
+  }
+
+  .trust-value {
+    font-size: 1.08rem;
+  }
+
+  .trust-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* Compact El Estudio on mobile: wide architectural frame + tighter pillars */
+  .about-grid {
+    gap: 24px;
+  }
+
+  .moving-photo-wrapper--portrait .moving-photo-mask {
+    aspect-ratio: 16 / 9.5;
+  }
+
+  .brand-seal {
+    width: 92px;
+    height: 92px;
+    padding: 8px;
+  }
+
+  .brand-seal-inner {
+    transform: scale(0.52);
+  }
+
+  .about-floating-seal {
+    right: 10px;
+    bottom: -14px;
+  }
+
+  .section-title-dark,
+  .section-title-light {
+    font-size: 1.95rem;
+    margin-bottom: 14px;
+  }
+
+  .about-lead-dark {
+    font-size: 0.94rem;
+    line-height: 1.62;
+    margin-bottom: 20px;
+  }
+
+  .about-clean-pillars {
+    margin-bottom: 22px;
+  }
+
+  .clean-pillar-row {
+    padding: 12px 0;
+  }
+
+  .clean-pillar-title {
+    font-size: 1.14rem;
+  }
+
+  .clean-pillar-desc {
+    display: none;
+  }
+
+  /* Compact Especialidades stage + true 3-4 line compact admin card */
+  .specialty-campaign-showcase {
+    gap: 14px;
+  }
+
+  .specialty-visual-window {
+    aspect-ratio: 16 / 9.2;
+  }
+
+  .specialty-refs-clean,
+  .specialty-pane-tagline {
+    display: none;
+  }
+
+  .specialty-pane-title {
+    font-size: 1.65rem;
+    margin-bottom: 6px;
+  }
+
+  .specialty-pane-desc {
+    font-size: 0.89rem;
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+
+  .specialty-clean-list {
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .specialty-clean-list li {
+    font-size: 0.83rem;
+  }
+
+  .compact-admin-card {
+    margin-top: 24px;
+    padding: 16px 16px;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+
+  .compact-admin-cta-col {
+    grid-column: 1 / -1;
+  }
+
+  .compact-admin-icon-box {
+    width: 40px;
+    height: 40px;
+  }
+
+  .compact-admin-chips {
+    display: none;
+  }
+
+  .compact-admin-title {
+    font-size: 1.38rem;
+  }
+
+  .compact-admin-text {
+    font-size: 0.86rem;
+    line-height: 1.52;
+  }
+
   .modal-comparison-grid {
     grid-template-columns: 1fr;
   }
 
-  .magazine-card,
+  /* Compact Contact & Collapsible Inline Form on Phones */
+  .contact-grid {
+    gap: 20px;
+  }
+
+  .mobile-quick-contact-bar {
+    display: grid;
+    gap: 10px;
+  }
+
+  .mobile-form-toggle-btn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 14px;
+    background: rgba(58, 13, 23, 0.34);
+    border: 1px solid var(--gold-line);
+    border-radius: var(--radius-sm);
+    color: var(--text-soft);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .mobile-form-toggle-btn svg {
+    transition: transform 0.25s ease;
+    color: var(--gold-light);
+  }
+
+  .mobile-form-toggle-btn.is-open svg {
+    transform: rotate(180deg);
+  }
+
+  .contact-form-collapsible {
+    display: none;
+    margin-top: 14px;
+  }
+
+  .contact-form-collapsible.is-expanded {
+    display: block;
+  }
+
+  .contact-lawyer-presence {
+    margin-top: 12px;
+    margin-bottom: 18px;
+    padding: 11px 14px;
+  }
+
+  .contact-lawyer-avatar {
+    width: 50px;
+    height: 50px;
+  }
+
+  .contact-direct-row {
+    padding: 14px 0;
+  }
+
+  .direct-phone {
+    font-size: 1.38rem;
+  }
+
   .consultation-form-clean,
   .editorial-modal-dialog {
-    padding: 28px 22px;
+    padding: 22px 18px;
+  }
+
+  .form-clean-heading {
+    font-size: 1.52rem;
+    margin-bottom: 16px;
+  }
+
+  .form-field {
+    margin-bottom: 13px;
+  }
+
+  .site-footer {
+    padding: 34px 0 74px;
+  }
+
+  .footer-minimal-row {
+    gap: 18px;
+    padding-bottom: 20px;
+  }
+
+  .footer-nav-inline {
+    gap: 16px;
   }
 
   .floating-wa-button span {

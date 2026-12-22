@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
   Check,
+  ChevronDown,
   Copy,
   Instagram,
   MessageSquare,
@@ -38,6 +39,7 @@ export function ContactSection({ onOpenConsultation, onOpenInstagram }) {
   const [copiedTicket, setCopiedTicket] = useState(false);
   const [copied, setCopied] = useState(false);
   const [showFloatingWa, setShowFloatingWa] = useState(false);
+  const [mobileFormExpanded, setMobileFormExpanded] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -204,7 +206,7 @@ export function ContactSection({ onOpenConsultation, onOpenInstagram }) {
           </div>
         </motion.div>
 
-        {/* Right: Sleek Minimalist & Hardened Form with On-Screen Confirmation State */}
+        {/* Right: Sleek Minimalist & Hardened Form (Collapsible on small phones to prevent infinite scroll) */}
         <motion.div
           className="contact-form-col"
           initial={{ opacity: 0, y: 20 }}
@@ -212,6 +214,33 @@ export function ContactSection({ onOpenConsultation, onOpenInstagram }) {
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7, delay: 0.1 }}
         >
+          <div className="mobile-quick-contact-bar">
+            <button
+              type="button"
+              onClick={() => onOpenConsultation({ mode: 'Consulta Online' })}
+              className="btn-gold-primary btn-full"
+            >
+              <Phone size={15} />
+              <span>Agendar consulta rápida</span>
+              <ArrowUpRight size={16} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileFormExpanded((prev) => !prev)}
+              aria-expanded={mobileFormExpanded}
+              className={`mobile-form-toggle-btn ${mobileFormExpanded ? 'is-open' : ''}`}
+            >
+              <span>
+                {mobileFormExpanded
+                  ? 'Ocultar formulario en pantalla'
+                  : 'O escribir consulta detallada aquí'}
+              </span>
+              <ChevronDown size={16} />
+            </button>
+          </div>
+
+          <div className={`contact-form-collapsible ${mobileFormExpanded ? 'is-expanded' : ''}`}>
           {!submittedTicket ? (
             <form onSubmit={handleSubmit} className="consultation-form-clean" noValidate>
               <h3 className="form-clean-heading font-serif-editorial">Solicitar entrevista</h3>
@@ -348,6 +377,7 @@ export function ContactSection({ onOpenConsultation, onOpenInstagram }) {
               </div>
             </div>
           )}
+          </div>
         </motion.div>
       </div>
 
