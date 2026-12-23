@@ -3,7 +3,7 @@ export const FIRM_INFO = {
   legalSubtitle: 'Estudio Jurídico',
   principal: 'Dra. Elsa G. Cellucci',
   shortPrincipal: 'Elsa G. Cellucci',
-  portraitImage: '/images/dra-elsa-cellucci.jpg',
+  portraitImage: '/images/dra-elsa-cellucci-v2.jpg',
   registration: 'M.P. 2-2279',
   shortCredentials: 'Abogada • Diplomada en Investigación Criminal',
   credentials:
